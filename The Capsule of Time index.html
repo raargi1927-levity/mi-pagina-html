@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Mystery of the Time Capsule – Practice</title>
+<style>
+    body { font-family: Arial; margin: 40px; background: #f5f7fa; }
+    h1, h2 { color: #2c3e50; }
+    .box { background: white; padding: 20px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    textarea { width: 100%; height: 120px; padding: 10px; }
+    button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+    button:hover { background: #2980b9; }
+    .correct { color: green; font-weight: bold; }
+    .incorrect { color: red; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<h1>🕵️‍♂️ The Mystery of the Time Capsule</h1>
+
+<div class="box">
+<h2>📖 Story</h2>
+<p>
+Last week, our class went to the school garden for a science project. Suddenly, we found a heavy metallic box under an old oak tree. My friend Marc took a shovel and he had a very strange feeling about it. We sat on the grass and looked at the box because we knew it was a special discovery.
+<br><br>
+We opened the box carefully and saw many things from 1980. There was a small cassette, a yellow photo, and an old silver coin. Our teacher came to the garden and gave us more information about the past. She made a circle with all the students to explore the secret objects together.
+<br><br>
+A student read the letter aloud for the class. It said: "In the future, technology is different, but friends are the same". We understood the message immediately and we felt very emotional. Everyone spoke about their own friends and we thought about the children from forty years ago.
+<br><br>
+We wrote a long reply on a piece of paper to the students of the past. Then, we put the message inside and closed the box again. Our adventure began early in the morning and it was an amazing day. Finally, we told our parents about the secret before we went home.
+</p>
+</div>
+
+<div class="box">
+<h2>🎧 Audio</h2>
+<p>Listen to the story:</p>
+<audio controls>
+  <source src="ElevenLabs_Story.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="box">
+<h2>🖼️ Image</h2>
+<img src="perplexity niños capsula del tiempo.png" width="100%">
+</div>
+
+<!-- ACTIVITY 1 -->
+<div class="box">
+<h2>1️⃣ Find the 20 irregular verbs</h2>
+<textarea id="verbsInput" placeholder="Write the 20 irregular verbs here..."></textarea>
+<button onclick="checkVerbs()">Check Answers</button>
+<p id="verbsResult"></p>
+</div>
+
+<script>
+const correctVerbs = ["went","found","took","had","sat","knew","saw","was","came","gave","made","read","said","understood","felt","spoke","thought","wrote","put","began"];
+
+function checkVerbs() {
+    const user = document.getElementById("verbsInput").value.toLowerCase().split(/[\s,]+/);
+    let score = 0;
+    user.forEach(v => { if (correctVerbs.includes(v)) score++; });
+    document.getElementById("verbsResult").innerHTML =
+        score === 20
+        ? `<span class='correct'>Perfect! 20/20 irregular verbs.</span>`
+        : `<span class='incorrect'>You found ${score}/20. Keep trying!</span>`;
+}
+</script>
+
+<!-- ACTIVITY 2 -->
+<div class="box">
+<h2>2️⃣ Write 5 negative and 5 interrogative sentences</h2>
+<textarea id="sentencesInput" placeholder="Write your 10 sentences here..."></textarea>
+<button onclick="checkSentences()">Check Structure</button>
+<p id="sentencesResult"></p>
+</div>
+
+<script>
+function checkSentences() {
+    const text = document.getElementById("sentencesInput").value;
+    const errors = [];
+
+    if (text.match(/\bnot [a-z]+ed\b/)) errors.push("❌ Incorrect: use 'did not + infinitive'.");
+    if (text.match(/\bdid you [a-z]+ed\b/)) errors.push("❌ Incorrect: after 'did', use infinitive.");
+
+    document.getElementById("sentencesResult").innerHTML =
+        errors.length === 0
+        ? `<span class='correct'>Great! Your structure looks correct.</span>`
+        : errors.join("<br>");
+}
+</script>
+
+<!-- ACTIVITY 3 -->
+<div class="box">
+<h2>3️⃣ Image & Audio: Objects</h2>
+<p>Which objects appear in the image but NOT in the text?</p>
+<textarea id="objectsInput"></textarea>
+<button onclick="checkObjects()">Check</button>
+<p id="objectsResult"></p>
+</div>
+
+<script>
+function checkObjects() {
+    const answer = document.getElementById("objectsInput").value.toLowerCase();
+    if (answer.includes("football") || answer.includes("ball")) {
+        document.getElementById("objectsResult").innerHTML =
+            "<span class='correct'>Correct! The football is not in the text.</span>";
+    } else {
+        document.getElementById("objectsResult").innerHTML =
+            "<span class='incorrect'>Try again. Look carefully at the picture.</span>";
+    }
+}
+</script>
+
+</body>
+</html>
